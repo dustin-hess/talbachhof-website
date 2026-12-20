@@ -1,0 +1,58 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Kontakt">
+  <section class="page-header">
+    <div class="container">
+      <h1>Kontakt</h1>
+      <p>Hast du Fragen zu unseren Tieren, Events oder der Holzwirtschaft? Melde dich gerne bei uns.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container contact-grid">
+      <div class="contact-card">
+        <h2>Direkter Kontakt</h2>
+        <p><strong>Talbachhof Bossert</strong></p>
+        <p>E-Mail: <a href="mailto:info@beispiel.de" class="link">info@beispiel.de</a></p>
+        <p>Telefon: +49 123 456789</p>
+        <p>Adresse: Musterstraße 1, 75233 Tiefenbronn</p>
+      </div>
+
+      <div class="contact-card" id="impressum">
+        <h2>Impressum & Datenschutz</h2>
+        <p>
+          Hier trägst du später die vollständigen Angaben gemäß § 5 DDG sowie die
+          Datenschutzerklärung ein.
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .contact-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    color: var(--text-muted);
+  }
+  .contact-card h2 {
+    color: var(--text-main);
+    margin-bottom: 0.5rem;
+  }
+  .link {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+</style>
