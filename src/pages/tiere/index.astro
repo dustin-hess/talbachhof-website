@@ -1,0 +1,123 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+const tierarten = [
+  {
+    name: "Alpakas",
+    tag: "Sanftmütig & neugierig",
+    text: "Ruhig, aufmerksam und echte Charakterköpfe – unsere Alpakas genießen viel Platz und Gesellschaft auf ihren Weiden.",
+    href: "/tiere/alpakas",
+  },
+  {
+    name: "Schweine",
+    tag: "Intelligent & gesellig",
+    text: "Viel Auslauf, frische Luft und Platz zum Wühlen – unsere Schweine leben bei uns artgerecht und völlig stressfrei.",
+    href: "/tiere/schweine",
+  },
+  {
+    name: "Ziegen",
+    tag: "Lebhaft & kletterfreudig",
+    text: "Immer in Bewegung und für jeden Spaß zu haben – unsere Ziegen sorgen für Leben und gute Laune auf dem Hof.",
+    href: "/tiere/ziegen",
+  },
+  {
+    name: "Bienen",
+    tag: "Fleißig & unverzichtbar",
+    text: "Unsere Bienenvölker leisten einen wichtigen Beitrag für die Natur rund um den Talbachhof und bestäuben Wiesen und Wälder.",
+    href: "/tiere/bienen",
+  },
+];
+---
+
+<Layout title="Tiere">
+  <section class="page-header">
+    <div class="container">
+      <h1>Unsere Tiere</h1>
+      <p>Bei uns lebt jedes Tier artgerecht, geschützt und dauerhaft – komplett schlachtfrei.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cards-grid">
+        {tierarten.map((tier) => (
+          <a href={tier.href} class="tier-card">
+            <span class="card-tag">{tier.tag}</span>
+            <h2>{tier.name}</h2>
+            <p>{tier.text}</p>
+            <span class="card-btn">
+              Mehr erfahren <span class="arrow">→</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .tier-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2.25rem;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+  }
+
+  .tier-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(143, 179, 132, 0.35);
+    background: var(--bg-surface-hover);
+  }
+
+  .card-tag {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+
+  .tier-card h2 {
+    font-size: 1.65rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .tier-card p {
+    color: var(--text-muted);
+    margin-bottom: 1.75rem;
+    flex: 1;
+  }
+
+  .card-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+    color: var(--text-main);
+    font-size: 0.95rem;
+  }
+
+  .card-btn .arrow {
+    color: var(--accent);
+    transition: transform 0.2s ease;
+  }
+
+  .tier-card:hover .card-btn .arrow {
+    transform: translateX(5px);
+  }
+
+  @media (max-width: 820px) {
+    .cards-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

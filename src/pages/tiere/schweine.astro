@@ -1,0 +1,99 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { getImagesFromFolder } from "../../lib/cloudinary";
+
+const photos = await getImagesFromFolder("Talbachhof/Tiere/Schweine");
+---
+
+<Layout title="Schweine">
+  <section class="page-header">
+    <div class="container">
+      <a href="/tiere" class="back-link">← Zurück zu allen Tieren</a>
+      <h1>Unsere Schweine</h1>
+      <p>Intelligent, gesellig und den ganzen Tag auf Entdeckungstour.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <blockquote class="decorative-intro">
+        <p>
+          Bei uns dürfen Schweine einfach Schweine sein: mit viel Platz zum Wühlen,
+          frischer Luft, ausgiebigen Sonnenbädern und einem dauerhaften, geschützten Zuhause –
+          völlig stressfrei und ohne Leistungsdruck.
+        </p>
+      </blockquote>
+
+      {photos.length > 0 && (
+        <div class="gallery-grid">
+          {photos.map((photo) => (
+            <figure class="gallery-item">
+              <img
+                src={photo.thumbUrl}
+                alt={photo.alt}
+                width={photo.width}
+                height={photo.height}
+                loading="lazy"
+              />
+            </figure>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .back-link {
+    display: inline-block;
+    color: var(--accent);
+    font-size: 0.9rem;
+    margin-bottom: 1.25rem;
+    transition: transform 0.2s ease;
+  }
+
+  .back-link:hover {
+    transform: translateX(-4px);
+  }
+
+  .decorative-intro {
+    max-width: 780px;
+    margin-bottom: 3.5rem;
+    padding: 1.5rem 2rem;
+    background: var(--bg-surface);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+
+  .decorative-intro p {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(1.15rem, 2.2vw, 1.35rem);
+    line-height: 1.7;
+    color: var(--text-main);
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .gallery-item {
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    aspect-ratio: 4 / 3;
+  }
+
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s ease;
+  }
+
+  .gallery-item:hover img {
+    transform: scale(1.05);
+  }
+</style>

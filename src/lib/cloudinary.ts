@@ -50,3 +50,65 @@ export async function getImagesFromFolder(folder: string): Promise<CloudinaryIma
       alt: item.display_name?.replace(/[-_]/g, " ") || "Talbachhof Bossert",
     }));
 }
+
+/**
+ * Lädt alle Bilder aus einem Stammordner inkl. aller Unterordner
+ * und schließt Ordner aus, deren Pfad bestimmte Begriffe enthält.
+ */
+export async function getGalleryImages(
+  rootFolder = "Talbachhof",
+  excludeKeywords: string[] = ["schleppertreff", "system"]
+): Promise<CloudinaryImage[]> {
+  if (!cloudName || !apiKey || !apiSecret) {
+    console.warn("Cloudinary-Zugangsdaten in .env fehlen.");
+    return [];
+  }
+
+  const auth = Buffer.from(`${apiKey}:${apiSecret}`).toString("base64");
+  const endpoint = `https://api.cloudinary.com/v1_1/${cloudName}/resources/search`;
+
+  const allResources: any[] = [];
+  let nextCursor: string | undefined = undefined;
+
+  // Schleife holt bei Bedarf auch mehr als 500 Bilder sauber ab
+  do {
+    const body: Record<string, any> = {
+      expression: `resource_type:image AND asset_folder:${rootFolder}/*`,
+      sort_by: [{ created_at: "desc" }],
+      max_results: 500,
+    };
+    if (nextCursor) body.next_cursor = nextCursor;
+
+    const res = await fetch(endpoint, {
+      method: "POST",
+      headers: {
+        Authorization: `Basic ${auth}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(body),
+    });
+
+    if (!res.ok) {
+      console.error(`Cloudinary Search-Fehler (${res.status}):`, await res.text());
+      break;
+    }
+
+    const data = await res.json();
+    allResources.push(...(data.resources ?? []));
+    nextCursor = data.next_cursor;
+  } while (nextCursor);
+
+  return allResources
+    .filter((item) => {
+      const folder = (item.asset_folder ?? "").toLowerCase();
+      return !excludeKeywords.some((keyword) => folder.includes(keyword.toLowerCase()));
+    })
+    .map((item) => ({
+      public_id: item.public_id,
+      url: buildCloudinaryUrl(item.public_id, 1600),
+      thumbUrl: buildCloudinaryUrl(item.public_id, 800),
+      width: item.width,
+      height: item.height,
+      alt: item.display_name?.replace(/[-_]/g, " ") || "Talbachhof Bossert",
+    }));
+}

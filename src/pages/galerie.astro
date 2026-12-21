@@ -1,8 +1,8 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { getImagesFromFolder } from "../lib/cloudinary";
+import { getGalleryImages } from "../lib/cloudinary";
 
-const photos = await getImagesFromFolder("Talbachhof/Tiere");
+const photos = await getGalleryImages("Talbachhof", ["schleppertreff", "system"]);
 ---
 
 <Layout title="Galerie">
