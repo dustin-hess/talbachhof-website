@@ -1,0 +1,135 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { events, type HofEvent } from "../../data/events";
+import { getImagesFromFolder } from "../../lib/cloudinary";
+
+export function getStaticPaths() {
+  return events.map((event) => ({
+    params: { slug: event.slug },
+    props: { event },
+  }));
+}
+
+interface Props {
+  event: HofEvent;
+}
+
+const { event } = Astro.props;
+const photos = await getImagesFromFolder(event.cloudinaryFolder);
+---
+
+<Layout title={event.title} description={event.shortDescription}>
+  <section class="page-header">
+    <div class="container">
+      <a href="/events" class="back-link">← Zurück zu allen Events</a>
+      <div class="meta-row">
+        <span class="meta-tag">{event.tag}</span>
+        <span class="meta-dot">•</span>
+        <span class="meta-date">{event.date}</span>
+      </div>
+      <h1>{event.title}</h1>
+      <p>{event.description}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      {photos.length === 0 ? (
+        <div class="empty-box">
+          <h2>Bilder folgen in Kürze</h2>
+          <p>
+            Aktuell sind für dieses Event noch keine Fotos hochgeladen. Schau gerne bald wieder vorbei.
+          </p>
+        </div>
+      ) : (
+        <div class="gallery-grid">
+          {photos.map((photo) => (
+            <figure class="gallery-item">
+              <img
+                src={photo.thumbUrl}
+                alt={photo.alt}
+                width={photo.width}
+                height={photo.height}
+                loading="lazy"
+              />
+            </figure>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .back-link {
+    display: inline-block;
+    color: var(--accent);
+    font-size: 0.9rem;
+    margin-bottom: 1.25rem;
+    transition: transform 0.2s ease;
+  }
+
+  .back-link:hover {
+    transform: translateX(-4px);
+  }
+
+  .meta-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.75rem;
+  }
+
+  .meta-tag {
+    color: var(--accent);
+  }
+
+  .meta-dot,
+  .meta-date {
+    color: var(--text-muted);
+  }
+
+  .empty-box {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2.5rem;
+    max-width: 600px;
+  }
+
+  .empty-box h2 {
+    margin-bottom: 0.6rem;
+  }
+
+  .empty-box p {
+    color: var(--text-muted);
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .gallery-item {
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    aspect-ratio: 4 / 3;
+  }
+
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s ease;
+  }
+
+  .gallery-item:hover img {
+    transform: scale(1.05);
+  }
+</style>

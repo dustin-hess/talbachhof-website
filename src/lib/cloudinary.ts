@@ -57,7 +57,7 @@ export async function getImagesFromFolder(folder: string): Promise<CloudinaryIma
  */
 export async function getGalleryImages(
   rootFolder = "Talbachhof",
-  excludeKeywords: string[] = ["schleppertreff", "system"]
+  excludeKeywords: string[] = ["schleppertreff", "sonstiges"]
 ): Promise<CloudinaryImage[]> {
   if (!cloudName || !apiKey || !apiSecret) {
     console.warn("Cloudinary-Zugangsdaten in .env fehlen.");
