@@ -3,10 +3,10 @@ import Layout from "../layouts/Layout.astro";
 import { buildCloudinaryUrl, getImagesFromFolder } from "../lib/cloudinary";
 
 // 1. Porträtfoto (Public ID eintragen)
-const portraitUrl = buildCloudinaryUrl("DEINE_PORTRAIT_PUBLIC_ID", 900);
+const portraitUrl = buildCloudinaryUrl("Portrait_Marvin", 900);
 
 // 2. Großes Gruppenbild im Querformat (Public ID eintragen)
-const groupPhotoId = "gruppenbild_public_id";
+const groupPhotoId = "WhatsApp_Image_2026-10-22_at_17.09.42";
 const groupPhoto = {
   src: buildCloudinaryUrl(groupPhotoId, 1600),
   alt: "Gruppenbild vom Talbachhof-Team",
@@ -16,17 +16,17 @@ const groupPhoto = {
 // 3. Die drei ausgewählten Team-Bilder (Public IDs eintragen)
 const featuredTeamPhotos = [
   {
-    id: "team_bild_1",
+    id: "Portrait_Linus",
     alt: "Freunde und Helfer auf dem Talbachhof",
     caption: "",
   },
   {
-    id: "team_bild_2",
+    id: "IMG-20250827-WA0329",
     alt: "Helfer beim Schleppertreff",
     caption: "",
   },
   {
-    id: "team_bild_3",
+    id: "IMG-20250827-WA0323",
     alt: "Gemeinsam auf dem Hof",
     caption: "",
   },
